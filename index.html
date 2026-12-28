@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bryan Geraldio, Station G-07</title>
+<meta name="claude:search" content="A walkable portfolio of software developer Bryan Geraldio. The visitor walks a small pilot left and right through a pixel-art side-view space station with seven rooms; lights, machines and information cards about his background, skills, projects and client work wake up as the pilot passes, and a portal at the end drops him through a wormhole into the reading version. Dark violet, cyan and orange sci-fi look with neon and particles. An animated reading version of the portfolio is one click away, in English and Indonesian.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Bryan Geraldio, software developer in Jakarta. A portfolio you can walk through.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="title">
+
+<!-- ===== THE WALK ===== -->
+<main id="stage">
+  <canvas id="game" tabindex="0" aria-label="Station G-07"></canvas>
+
+  <article id="card" hidden></article>
+
+  <header id="hud">
+    <div id="status"><strong id="room"></strong><nav id="map"></nav></div>
+    <div id="tools">
+      <button id="btnLang" type="button"></button>
+      <button id="btnSound" type="button"></button>
+      <button id="btnRead" type="button" data-t="read"></button>
+    </div>
+  </header>
+
+  <section id="start">
+    <h1>Bryan Geraldio</h1>
+    <p id="startRole"></p>
+    <p data-t="intro"></p>
+    <div class="row">
+      <button id="btnPlay" class="main" type="button"></button>
+      <button id="btnRead2" type="button" data-t="read"></button>
+    </div>
+    <small data-t="how"></small>
+  </section>
+
+  <p id="caption" role="status"></p>
+  <button id="btnSkip" type="button" data-t="skip"></button>
+  <div id="pad"><button id="padL" type="button">◀</button><button id="padR" type="button">▶</button></div>
+</main>
+
+<!-- ===== THE READING VERSION ===== -->
+<div id="reader" hidden></div>
+
+<script src="data.js"></script>
+<script src="art.js"></script>
+<script src="warp.js"></script>
+<script src="reader.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
