@@ -120,6 +120,13 @@ const ICONS = {
   mail:   ['............', '############', '##........##', '#.#......#.#', '#..#....#..#', '#...####...#', '#..#....#..#', '#.#......#.#', '##........##', '############', '............'],
   list:   ['##.#########', '##.#########', '............', '##.#######..', '##.#######..', '............', '##.#########', '##.#########', '............', '##.#####....', '##.#####....']
 };
+// A small sign with a company logo; x is its centre, y its bottom edge
+function drawLogo(g, art, x, y, active, on) {
+  const w = art.width, h = art.height, l = x - Math.floor(w / 2), top = y - h;
+  if (on > .02) glow(g, x, top + h / 2, 44, '#ffffff', on * .35);
+  box(g, l - 2, top - 2, w + 4, h + 4, active ? '#6ff2e4' : '#120e22');
+  g.drawImage(art, l, top);
+}
 function drawIcon(g, name, x, y, color) { sprite(g, ICONS[name], x, y, { '#': color }); }
 
 // ---------- Rooms: size and colours ----------

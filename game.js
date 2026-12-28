@@ -65,7 +65,7 @@ const pilot = { x: save.x, vx: 0, left: false, walk: 0 };
 const drone = { x: save.x - 20, y: 120 };
 const input = { left: false, right: false, hold: 0, wheel: 0 };
 const door = ROOMS.map(() => 0);
-let playing = false, roomArt = [], thumbs = {}, face = null;
+let playing = false, roomArt = [], thumbs = {}, logos = {}, face = null;
 let W = 0, H = 0, S = 1, dpr = 1, oy = 0, camX = 0, time = 0, front = save.front || 0;
 let near = null, lastRoom = -1, travel = null, plates = [], shutter = front > ROOMS[6].start ? 1 : 0, lastStep = 0, party = 0, toldPortal = false;
 
@@ -198,7 +198,8 @@ function drawGame() {
       if (e > .02) { shape(ctx, `rgba(111,242,228,${.2 * e})`, [[c - 6, y - 16], [c + 6, y - 16], [c + 26, y - 66], [c - 26, y - 66]]); glow(ctx, c, y - 34, 40, '#6ff2e4', e * .6); }
       if (Math.random() < e * .25) spark(o.mid + rnd(-8, 8), FLOOR - 18, 0, rnd(-34, -16), 1, '#6ff2e4', 1);
     }
-    if (o.icon) {
+    if (logos[o.id]) drawLogo(ctx, logos[o.id], Math.round(x + o.w / 2), Math.round(y - (o.look === 'crate' ? 41 + o.glow * 14 : 25) + Math.sin(t * 2.4 + o.wx) * 2), near === o, o.glow);
+    else if (o.icon) {
       const lift = o.look === 'crate' ? 44 + o.glow * 16 : 36, bob = Math.round(Math.sin(t * 2.4 + o.wx) * 2), ix = Math.round(x + o.w / 2 - 6), iy = Math.round(y - lift + bob);
       drawIcon(ctx, o.icon, ix + 1, iy + 1, '#0b0913'); drawIcon(ctx, o.icon, ix, iy, near === o ? '#ffffff' : '#6ff2e4');
     }
@@ -284,9 +285,9 @@ function cardHtml(t) {
   if (t.id === 'certs') return `<div class="in"><h2>${L().certs}</h2><p class="sub">${L().certNote}</p>${certList()}</div>`;
   if (t.id === 'about') return `<div class="in"><h2>${L().about}</h2><p class="sub">${tr(PROFILE.role)}</p><p>${words(tr(PROFILE.about))}</p></div>`;
   if (t.id === 'contact') return `<div class="in"><h2>${L().endT}</h2><p>${L().endD}</p>${mailRow()}<div class="row">${linkRow()}</div><button type="button" class="quiet" data-restart>${L().restart}</button></div>`;
-  if (t.look === 'crate' && !t.job) { const m = MISSIONS.find((q) => q.id === t.id); return `<div class="in"><h2>${m.title}</h2><p class="sub">${tr(m.role)}, ${tr(m.date)}</p><p>${tr(m.text)}</p>${tags(m.tech)}</div>`; }
+  if (t.look === 'crate' && !t.job) { const m = MISSIONS.find((q) => q.id === t.id); return `${m.logo ? mark(m) : ''}<div class="in"><h2>${m.title}</h2><p class="sub">${tr(m.role)}, ${tr(m.date)}</p><p>${tr(m.text)}</p>${tags(m.tech)}</div>`; }
   const s = t.job || STORY[t.id];
-  return `<div class="in"><h2>${s.title}</h2><p class="sub">${tr(s.sub)}</p><p>${words(tr(s.text))}</p></div>`;
+  return `${s.logo ? mark(s) : ''}<div class="in"><h2>${s.title}</h2><p class="sub">${tr(s.sub)}</p><p>${words(tr(s.text))}</p></div>`;
 }
 let shown = null;
 function showCard() {
@@ -302,7 +303,7 @@ function showCard() {
 }
 function placeCard(cam) {
   if (!shown) return;
-  const k = S / dpr, w = card.offsetWidth, h = card.offsetHeight, up = shown.id === 'about' ? 86 : shown.look === 'star' ? 30 : 74;
+  const k = S / dpr, w = card.offsetWidth, h = card.offsetHeight, up = shown.id === 'about' ? 86 : shown.look === 'star' ? 30 : logos[shown.id] ? (shown.look === 'crate' ? 62 : 32) + logos[shown.id].height : 74;
   const bottom = Math.min((oy + FLOOR - up) * k, innerHeight - 20), top = Math.max(innerWidth <= 640 ? 112 : 64, bottom - h);
   const x = Math.max(10, Math.min(innerWidth - w - 10, (shown.mid - cam) * k - w / 2));
   card.style.transform = `translate(${Math.round(x)}px, ${Math.round(top)}px)`;
@@ -388,6 +389,19 @@ function loadPictures() {
     const c = thumbs[p.id] = newCanvas(66, 32), g = c.getContext('2d');
     if (!p.img) { box(g, 0, 0, 66, 32, '#3a1d74'); drawIcon(g, 'list', 27, 10, '#ffe3b0'); return; }
     const im = new Image(); im.onload = () => g.drawImage(im, 0, 0, im.width, im.width * 32 / 66, 0, 0, 66, 32); im.src = p.img;
+  });
+  // company logos, scaled down to small signs for the walk
+  THINGS.forEach((t) => {
+    const from = t.job || MISSIONS.find((m) => m.id === t.id) || STORY[t.id];
+    if (!from || !from.logo) return;
+    const im = new Image();
+    im.onload = () => {
+      const k = Math.min(48 / im.width, 24 / im.height), w = Math.max(1, Math.round(im.width * k)), h = Math.max(1, Math.round(im.height * k));
+      const c = newCanvas(w + 6, h + 6), g = c.getContext('2d');
+      box(g, 0, 0, w + 6, h + 6, '#ffffff'); g.imageSmoothingQuality = 'high'; g.drawImage(im, 3, 3, w, h);
+      logos[t.id] = c;
+    };
+    im.src = from.logo;
   });
   const me = new Image();
   me.onload = () => {

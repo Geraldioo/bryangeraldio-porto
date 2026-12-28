@@ -35,7 +35,7 @@ const PROJECTS = [
   },
   {
     id: 'hacknime', title: 'My HackNime List', date: { en: 'March 2024', id: 'Maret 2024' },
-    img: '',
+    img: 'img/hacknime.jpg',
     text: {
       en: 'An anime tracker inspired by MyAnimeList. Users sign in, build lists of what they have watched and manage them over time.',
       id: 'Pencatat anime yang terinspirasi MyAnimeList. Pengguna masuk, menyusun daftar anime yang sudah ditonton, lalu mengelolanya.'
@@ -76,10 +76,11 @@ const PROJECTS = [
 ];
 
 // Client work (the cargo crates in the Mission Dock). Oldest first.
+// logo: optional picture in img/logo. Without one, the pixel icon is shown.
 // icon: pen, banner, code, medal, cap, fish, check, chart, coin, person, mail, list
 // Companies. Add a new one as another { ... } block
 const JOBS = [{
-  title: 'PT. Elistec Informatika Utama',
+  title: 'PT. Elistec Informatika Utama', logo: 'img/logo/elistec.png',
   sub: { en: 'Developer, June 2024 to present', id: 'Developer, Juni 2024 sampai sekarang' },
   text: {
     en: 'I work with clients to understand a business process, then design and build the system that supports it: application modules, approval workflows and the databases underneath.',
@@ -89,7 +90,7 @@ const JOBS = [{
 
 const MISSIONS = [
   {
-    id: 'cedea', title: 'Cedea Seafood', icon: 'fish', date: { en: 'June 2024', id: 'Juni 2024' },
+    id: 'cedea', title: 'Cedea Seafood', icon: 'fish', logo: 'img/logo/cedea.png', date: { en: 'June 2024', id: 'Juni 2024' },
     role: { en: 'Backend developer', id: 'Backend developer' },
     text: {
       en: 'Developed an onboarding and offboarding system to manage how employees join and leave the company.',
@@ -98,7 +99,7 @@ const MISSIONS = [
     tech: ['React', 'Node.js', 'SQL Server']
   },
   {
-    id: 'mmksi', title: 'Mitsubishi Motors (MMKSI)', icon: 'check', date: { en: 'September 2024', id: 'September 2024' },
+    id: 'mmksi', title: 'Mitsubishi Motors (MMKSI)', icon: 'check', logo: 'img/logo/mitsubishi.png', date: { en: 'September 2024', id: 'September 2024' },
     role: { en: 'Developer', id: 'Developer' },
     text: {
       en: 'Migrated the workflow approval system of Mitsubishi Motors Krama Yudha Sales Indonesia and aligned it with their updated business processes.',
@@ -107,7 +108,7 @@ const MISSIONS = [
     tech: ['ASP.NET', 'React', 'Nintex Automation Cloud', 'SQL Server', 'SharePoint Online']
   },
   {
-    id: 'dahlia', title: 'DAHLIA, BPKP', icon: 'chart', date: { en: 'July 2025', id: 'Juli 2025' },
+    id: 'dahlia', title: 'DAHLIA, BPKP', icon: 'chart', logo: 'img/logo/bpkp.png', date: { en: 'July 2025', id: 'Juli 2025' },
     role: { en: 'Developer', id: 'Developer' },
     text: {
       en: 'Built a system for the national price auditing division. It gathers product data from several online marketplaces into one place, so auditors can compare prices and report faster.',
@@ -116,7 +117,7 @@ const MISSIONS = [
     tech: ['.NET', 'SQL Server', 'RPA']
   },
   {
-    id: 'finnet', title: 'FINNET', icon: 'coin', date: { en: 'December 2025', id: 'Desember 2025' },
+    id: 'finnet', title: 'FINNET', icon: 'coin', logo: 'img/logo/finnet.png', date: { en: 'December 2025', id: 'Desember 2025' },
     role: { en: 'Tech lead, Regulatory and Marketing modules', id: 'Tech lead, modul Regulatory dan Marketing' },
     text: {
       en: 'Led the design and build of both modules from end to end: the architecture, the SharePoint integration and a MySQL database made for high-volume data. Added logging, checkpoints and error handling so nothing is processed twice.',
@@ -145,7 +146,7 @@ const STORY = {
     }
   },
   hacktiv8: {
-    title: 'Hacktiv8', icon: 'code',
+    title: 'Hacktiv8', icon: 'code', logo: 'img/logo/hacktiv8.png',
     sub: { en: 'Full Stack JavaScript, January to April 2024. Final grade 94', id: 'Full Stack JavaScript, Januari sampai April 2024. Nilai akhir 94' },
     text: {
       en: 'The turning point. An immersive bootcamp that took me from design into full-stack development.',
@@ -153,7 +154,7 @@ const STORY = {
     }
   },
   unpam: {
-    title: 'Universitas Pamulang', icon: 'cap',
+    title: 'Universitas Pamulang', icon: 'cap', logo: 'img/logo/unpam.png',
     sub: { en: 'Bachelor of Information Systems, in progress', id: 'S-1 Sistem Informasi, sedang berjalan' },
     text: {
       en: 'Studying for my degree while working as a developer.',
